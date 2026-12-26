@@ -8,9 +8,20 @@ body:
   description:
     type: plain_message
     messages:
-    - <gray>กรอกชื่อไอเทมหรือตัวกรอง เช่น seller = Notch
+    - <gray>กรอกคำค้นหา แล้วเลือกฟิลด์และโหมดการจับคู่ ยังสามารถพิมพ์ตัวกรองขั้นสูง เช่น seller = Notch ได้
     width: 350
 query-label: คำค้นหา
+field-label: ฟิลด์
+mode-label: การจับคู่
+fields:
+  all: ทั้งหมด
+  name: ชื่อ
+  lore: คำอธิบาย
+  material: วัสดุ
+  seller: ผู้ขาย
+modes:
+  contains: มีคำว่า
+  exact: ตรงทั้งหมด
 search-label: <aqua>ค้นหา
 clear-label: <yellow>ล้างคำค้นหา
 cancel-label: <red>ยกเลิก

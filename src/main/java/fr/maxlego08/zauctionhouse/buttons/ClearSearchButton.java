@@ -46,7 +46,9 @@ public class ClearSearchButton extends Button {
             return null;
         }
 
-        placeholders.register("search_query", query);
+        String formatted = SearchButton.formatQuery(this.plugin, query);
+        placeholders.register("search_query", formatted != null ? formatted : query);
+        placeholders.register("search_query_raw", query);
         return this.getItemStack().build(player, false, placeholders);
     }
 

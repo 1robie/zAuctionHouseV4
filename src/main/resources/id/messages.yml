@@ -257,6 +257,22 @@ search-no-results: "<#8a8a8a>Gak nemu barang dengan nama <#ffffff>%query%<#8a8a8
 search-searching: "<#8a8a8a>Lagi nyari barang <#ffffff>%query%<#8a8a8a>..."
 command-description-auction-search: "Cari barang yang kamu mau di lelang"
 
+# Muncul saat /ah player <player> membuka jualan seorang player. Placeholder: %player%
+player-listings-open: "<#8a8a8a>Membuka jualan <#ffffff>%player%<#8a8a8a>..."
+# Muncul saat player gak jualan apa-apa. Placeholder: %player%
+player-listings-empty: "<error>%player% lagi gak jualan apa-apa."
+# Deskripsi perintah /ah player
+command-description-auction-player: "Lihat barang yang dijual seorang player"
+# Format pencarian yang ditampilin di %search_query% (teks biasa, tanpa warna)
+search-display-format: "%field% %mode%: %value%"
+search-field-all: "Semua"
+search-field-name: "Nama"
+search-field-lore: "Lore"
+search-field-material: "Material"
+search-field-seller: "Penjual"
+search-mode-contains: "mengandung"
+search-mode-exact: "persis"
+
 #=============================================================================
 # BROADCAST MESSAGES
 #=============================================================================

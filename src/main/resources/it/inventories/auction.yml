@@ -220,7 +220,7 @@ items:
   #---------------------------------------------------------------------------
   # PULSANTE CERCA
   #---------------------------------------------------------------------------
-  # Apre l'input di ricerca nella chat per filtrare gli oggetti.
+  # Apre la finestra di dialogo di ricerca per filtrare gli oggetti.
 
   search:
     type: ZAUCTIONHOUSE_SEARCH
@@ -232,9 +232,10 @@ items:
     active-value: "true"
     # Valore mostrato in %search_active% quando nessuna ricerca è attiva.
     inactive-value: "false"
-    # Enable the dialog instead of chat input and right-click reset.
+    # Apre la finestra di dialogo di ricerca (false = input in chat + clic destro per cancellare).
+    # La finestra di dialogo ripiega sull'input in chat su Paper < 1.21.6.
     dialog:
-      enabled: false
+      enabled: true
     item:
       material: COMPASS
       name: "#2CCED2<bold>ᴄᴇʀᴄᴀ"
@@ -242,20 +243,10 @@ items:
         - ""
         - "#92ffffRicerca attuale#8c8c8c: #2CCED2%search_query%"
         - ""
-        - "#92ffffFiltri#8c8c8c:"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cvalore    #555555(contiene)"
-        - "#8c8c8c  name #76CDCD= #8c8c8cvalore    #555555(esatto)"
-        - "#8c8c8c  name #76CDCD~= #8c8c8cvalore   #555555(contiene, ignora maiuscole)"
-        - "#8c8c8c  name #76CDCD== #8c8c8cvalore   #555555(esatto, ignora maiuscole)"
+        - "#92ffffOpzioni della finestra#8c8c8c: #76CDCDall#8c8c8c, #76CDCDname#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDseller"
+        - "#92ffffModalità di corrispondenza#8c8c8c: #76CDCDcontains#8c8c8c, #76CDCDexact"
         - ""
-        - "#92ffffCampi#8c8c8c: #76CDCDname#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDseller"
-        - ""
-        - "#92ffffEsempi#8c8c8c:"
-        - "#8c8c8c  seller #76CDCD= #8c8c8cNotch"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cDiamond"
-        - ""
-        - "#8c8c8c- #2CCED2Clic sinistro #92ffffper cercare"
-        - "#8c8c8c- #2CCED2Clic destro #92ffffper cancellare la ricerca"
+        - "#8c8c8c- #2CCED2Clicca #92ffffper aprire la finestra di ricerca"
 
   #---------------------------------------------------------------------------
   # PULSANTE AGGIORNA

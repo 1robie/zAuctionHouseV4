@@ -220,7 +220,7 @@ items:
   #---------------------------------------------------------------------------
   # BOTON BUSCAR
   #---------------------------------------------------------------------------
-  # Abre la entrada de busqueda por chat para filtrar objetos.
+  # Abre el dialogo de busqueda para filtrar objetos.
 
   search:
     type: ZAUCTIONHOUSE_SEARCH
@@ -232,9 +232,10 @@ items:
     active-value: "true"
     # Valor mostrado en %search_active% cuando no hay ninguna búsqueda activa.
     inactive-value: "false"
-    # Enable the dialog instead of chat input and right-click reset.
+    # Abre el dialogo de busqueda. false = entrada por chat + clic derecho para borrar.
+    # El dialogo vuelve a la entrada por chat en Paper < 1.21.6.
     dialog:
-      enabled: false
+      enabled: true
     item:
       material: COMPASS
       name: "#2CCED2<bold>ʙᴜsᴄᴀʀ"
@@ -242,20 +243,10 @@ items:
         - ""
         - "#92ffffBusqueda actual#8c8c8c: #2CCED2%search_query%"
         - ""
-        - "#92ffffFiltros#8c8c8c:"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cvalor    #555555(contiene)"
-        - "#8c8c8c  name #76CDCD= #8c8c8cvalor    #555555(exacto)"
-        - "#8c8c8c  name #76CDCD~= #8c8c8cvalor   #555555(contiene, sin mayusculas)"
-        - "#8c8c8c  name #76CDCD== #8c8c8cvalor   #555555(exacto, sin mayusculas)"
+        - "#92ffffOpciones del dialogo#8c8c8c: #76CDCDtodo#8c8c8c, #76CDCDnombre#8c8c8c, #76CDCDdescripcion#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDvendedor"
+        - "#92ffffModos de coincidencia#8c8c8c: #76CDCDcontiene#8c8c8c, #76CDCDexacto"
         - ""
-        - "#92ffffCampos#8c8c8c: #76CDCDname#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDseller"
-        - ""
-        - "#92ffffEjemplos#8c8c8c:"
-        - "#8c8c8c  seller #76CDCD= #8c8c8cNotch"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cDiamond"
-        - ""
-        - "#8c8c8c- #2CCED2Clic izquierdo #92ffffpara buscar"
-        - "#8c8c8c- #2CCED2Clic derecho #92ffffpara borrar la busqueda"
+        - "#8c8c8c- #2CCED2Clic #92ffffpara abrir el dialogo de busqueda"
 
   #---------------------------------------------------------------------------
   # BOTON ACTUALIZAR

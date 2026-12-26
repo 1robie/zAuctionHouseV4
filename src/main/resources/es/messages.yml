@@ -608,6 +608,27 @@ search-no-results: "<#8a8a8a>No se encontraron objetos para <#ffffff>%query%<#8a
 search-searching: "<#8a8a8a>Buscando <#ffffff>%query%<#8a8a8a>..."
 command-description-auction-search: "Buscar objetos en la casa de subastas"
 
+# Se muestra cuando /ah player <jugador> abre las ventas de un jugador. Placeholder: %player%
+player-listings-open: "<#8a8a8a>Abriendo las ventas de <#ffffff>%player%<#8a8a8a>..."
+# Se muestra cuando el jugador no tiene nada en venta. Placeholder: %player%
+player-listings-empty: "<error>%player% no tiene nada en venta."
+# Descripcion del comando /ah player
+command-description-auction-player: "Ver los objetos vendidos por un jugador"
+
+# Formato de la busqueda actual mostrado en %search_query% (texto plano, sin colores).
+# Placeholders:
+#   %field% - El campo buscado
+#   %mode% - El modo de coincidencia
+#   %value% - El texto buscado
+search-display-format: "%field% %mode%: %value%"
+search-field-all: "Todo"
+search-field-name: "Nombre"
+search-field-lore: "Descripcion"
+search-field-material: "Material"
+search-field-seller: "Vendedor"
+search-mode-contains: "contiene"
+search-mode-exact: "exacto"
+
 broadcast-sell: "#e6fff3<white>%seller% <#e6fff3>acaba de poner a la venta %items% <#e6fff3>por <#92bed8>%price%<#e6fff3>."
 broadcast-purchase: "#e6fff3<white>%buyer% <#e6fff3>acaba de comprar %items% <#e6fff3>por <#92bed8>%price%<#e6fff3>."
 

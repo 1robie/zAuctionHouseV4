@@ -297,8 +297,9 @@ commands:
       - c
       - recuperer    # Français
 
-  # Commande recherche: /zauctionhouse search <requête>
+  # Commande recherche: /zauctionhouse search [requête]
   # Recherche des objets dans l'hôtel des ventes par texte.
+  # Sans argument, ouvre la boîte de dialogue de recherche (repli sur la saisie dans le chat si indisponible).
   search:
     aliases:
       - search
@@ -307,8 +308,42 @@ commands:
     arguments:
       - name: query
         display-name: recherche
-        required: true
+        required: false
         auto-completion: []
+
+  # Commande player : /zauctionhouse player <joueur> [page]
+  # Ouvre l'hôtel des ventes avec uniquement les objets vendus par ce joueur (en ligne ou non).
+  player:
+    # Mettre false pour supprimer la commande.
+    enable: true
+    # Permission requise pour utiliser la commande. Laisser vide ("") pour aucune permission.
+    permission: "zauctionhouse.use"
+    aliases:
+      - player
+      - seller
+      - joueur
+      - vendeur
+    # Retire la catégorie sélectionnée par le joueur, pour afficher tous les objets du vendeur. Appliqué au reload.
+    reset-category: true
+    # Ouvre l'inventaire même si le joueur ne vend rien. Si false, le message player-listings-empty est envoyé. Appliqué au reload.
+    open-when-empty: false
+    # L'argument player est toujours obligatoire. Retirez l'argument page pour le désactiver.
+    # Valeurs spéciales pour auto-completion :
+    #   %sellers%        - Joueurs ayant actuellement des objets en vente
+    #   %online-players% - Joueurs en ligne
+    arguments:
+      - name: player
+        display-name: joueur
+        required: true
+        auto-completion:
+          - '%sellers%'
+      - name: page
+        display-name: page
+        required: false
+        auto-completion:
+          - '1'
+          - '2'
+          - '3'
 
   # Commande page: /zauctionhouse page <numéro>
   # Ouvre l'hôtel des ventes directement à une page spécifique.

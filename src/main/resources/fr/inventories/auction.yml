@@ -220,7 +220,7 @@ items:
   #---------------------------------------------------------------------------
   # BOUTON RECHERCHE
   #---------------------------------------------------------------------------
-  # Ouvre la saisie de recherche dans le chat pour filtrer les objets.
+  # Ouvre la boîte de dialogue de recherche pour filtrer les objets.
 
   search:
     type: ZAUCTIONHOUSE_SEARCH
@@ -232,9 +232,11 @@ items:
     active-value: "true"
     # Valeur affichée dans %search_active% lorsqu'aucune recherche n'est active.
     inactive-value: "false"
-    # Enable the dialog instead of chat input and right-click reset.
+    # true = le clic ouvre la boîte de dialogue de recherche.
+    # false = saisie dans le chat (clic gauche) et réinitialisation au clic droit.
+    # Sur Paper < 1.21.6, la boîte de dialogue se replie automatiquement sur la saisie dans le chat.
     dialog:
-      enabled: false
+      enabled: true
     item:
       material: COMPASS
       name: "#2CCED2<bold>ʀᴇᴄʜᴇʀᴄʜᴇ"
@@ -242,20 +244,10 @@ items:
         - ""
         - "#92ffffRecherche actuelle#8c8c8c: #2CCED2%search_query%"
         - ""
-        - "#92ffffFiltres#8c8c8c:"
-        - "#8c8c8c  nom #76CDCD~ #8c8c8cvaleur    #555555(contient)"
-        - "#8c8c8c  nom #76CDCD= #8c8c8cvaleur    #555555(exact)"
-        - "#8c8c8c  nom #76CDCD~= #8c8c8cvaleur   #555555(contient, sans casse)"
-        - "#8c8c8c  nom #76CDCD== #8c8c8cvaleur   #555555(exact, sans casse)"
+        - "#92ffffOptions du dialogue#8c8c8c: #76CDCDtout#8c8c8c, #76CDCDnom#8c8c8c, #76CDCDdescription#8c8c8c, #76CDCDmatériau#8c8c8c, #76CDCDvendeur"
+        - "#92ffffModes de correspondance#8c8c8c: #76CDCDcontient#8c8c8c, #76CDCDexact"
         - ""
-        - "#92ffffChamps#8c8c8c: #76CDCDname#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDseller"
-        - ""
-        - "#92ffffExemples#8c8c8c:"
-        - "#8c8c8c  seller #76CDCD= #8c8c8cNotch"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cDiamond"
-        - ""
-        - "#8c8c8c- #2CCED2Clic gauche #92ffffpour rechercher"
-        - "#8c8c8c- #2CCED2Clic droit #92ffffpour effacer la recherche"
+        - "#8c8c8c- #2CCED2Cliquez #92ffffpour ouvrir la recherche"
 
   #---------------------------------------------------------------------------
   # BOUTON RAFRAICHISSEMENT

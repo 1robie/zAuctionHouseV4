@@ -28,14 +28,14 @@ class SearchLoaderTest extends LoaderTestBase {
     }
 
     @Test
-    @DisplayName("auction.yml livre : None / true / false, dialogue desactive")
+    @DisplayName("auction.yml livre : None / true / false, dialogue active")
     void shippedFile() {
         SearchButton button = load(loader, TestResources.yaml("inventories/auction.yml"), "search", SearchButton.class);
 
         assertEquals("None", field(button, "noneValue"));
         assertEquals("true", field(button, "activeValue"));
         assertEquals("false", field(button, "inactiveValue"));
-        assertFalse((boolean) field(button, "dialogEnabled"));
+        assertTrue((boolean) field(button, "dialogEnabled"));
         assertSame(plugin, field(button, "plugin"));
     }
 
@@ -47,31 +47,31 @@ class SearchLoaderTest extends LoaderTestBase {
         assertEquals("None", field(button, "noneValue"));
         assertEquals("true", field(button, "activeValue"));
         assertEquals("false", field(button, "inactiveValue"));
-        assertFalse((boolean) field(button, "dialogEnabled"));
+        assertTrue((boolean) field(button, "dialogEnabled"), "le dialogue est active par defaut");
     }
 
     @Test
-    @DisplayName("valeurs personnalisees et dialog.enabled: true")
+    @DisplayName("valeurs personnalisees et dialog.enabled: false")
     void custom() {
         SearchButton button = loadInline(loader, "search", """
                 none-value: "Aucune"
                 active-value: "oui"
                 inactive-value: "non"
                 dialog:
-                  enabled: true
+                  enabled: false
                 """, SearchButton.class);
 
         assertEquals("Aucune", field(button, "noneValue"));
         assertEquals("oui", field(button, "activeValue"));
         assertEquals("non", field(button, "inactiveValue"));
-        assertTrue((boolean) field(button, "dialogEnabled"));
+        assertFalse((boolean) field(button, "dialogEnabled"));
     }
 
     @Test
     @DisplayName("la cle plate 'dialog-enabled' n'est PAS reconnue : seul dialog.enabled compte")
     void flatDialogKey_ignored() {
-        SearchButton button = loadInline(loader, "search", "dialog-enabled: true", SearchButton.class);
+        SearchButton button = loadInline(loader, "search", "dialog-enabled: false", SearchButton.class);
 
-        assertFalse((boolean) field(button, "dialogEnabled"));
+        assertTrue((boolean) field(button, "dialogEnabled"));
     }
 }

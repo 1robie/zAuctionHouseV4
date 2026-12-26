@@ -1,5 +1,6 @@
 package fr.maxlego08.zauctionhouse.command.commands;
 
+import fr.maxlego08.zauctionhouse.ZAuctionPlugin;
 import fr.maxlego08.zauctionhouse.api.AuctionPlugin;
 import fr.maxlego08.zauctionhouse.api.messages.Message;
 import fr.maxlego08.zauctionhouse.api.utils.Permission;
@@ -19,19 +20,24 @@ public class CommandAuctionSearch extends VCommand {
         var commandConfig = plugin.getConfiguration().loadSimpleCommandConfiguration("commands.search.");
         this.addSubCommand(commandConfig.aliases());
 
+        // La recherche est toujours optionnelle (sans argument : dialogue), meme si un ancien config.yml
+        // conserve "required: true" : YamlUpdater n'ecrase jamais une valeur existante.
         for (var argument : commandConfig.arguments()) {
-            if (argument.required()) {
-                this.addRequireArg(argument.displayName(), (sender, args) -> argument.autoCompletion());
-            } else {
-                this.addOptionalArg(argument.displayName(), (sender, args) -> argument.autoCompletion());
-            }
+            this.addOptionalArg(argument.displayName(), (sender, args) -> argument.autoCompletion());
         }
+        // Une recherche avancee contient des espaces (ex: "name == Sandaly").
+        this.setExtendedArgs(true);
     }
 
     @Override
     protected CommandType perform(AuctionPlugin plugin) {
 
+        // Sans argument : ouvre le dialogue de recherche (qui retombe lui-meme sur la saisie tchat)
         if (this.args.length < 2) {
+            if (plugin instanceof ZAuctionPlugin zAuctionPlugin) {
+                zAuctionPlugin.getChatSearchListener().startDialogSearch(this.player);
+                return CommandType.SUCCESS;
+            }
             return CommandType.SYNTAX_ERROR;
         }
 

@@ -95,7 +95,9 @@ class SearchQueryTest {
                 "'seller = Notch', SELLER, EQUALS, Notch",
                 "'seller == notch', SELLER, EQUALS_IGNORE_CASE, notch",
                 "'material ~= sword', MATERIAL, CONTAINS_IGNORE_CASE, sword",
-                "'lore = Sharpness V', LORE, EQUALS, Sharpness V"
+                "'lore = Sharpness V', LORE, EQUALS, Sharpness V",
+                "'all ~= sandaly', ALL, CONTAINS_IGNORE_CASE, sandaly",
+                "'all == Notch', ALL, EQUALS_IGNORE_CASE, Notch"
         })
         @DisplayName("chaque operateur par defaut est reconnu avec son champ")
         void parse_recognisesOperators(String raw, SearchField field, SearchFilterType type, String value) {
@@ -198,9 +200,17 @@ class SearchQueryTest {
             assertEquals(SearchField.MATERIAL, SearchField.fromKey("MATERIAL"));
             assertEquals(SearchField.LORE, SearchField.fromKey("Lore"));
             assertEquals(SearchField.SELLER, SearchField.fromKey("seller"));
+            assertEquals(SearchField.ALL, SearchField.fromKey("ALL"));
             for (SearchField field : SearchField.values()) {
                 assertEquals(field, SearchField.fromKey(field.getKey()));
             }
+        }
+
+        @Test
+        @DisplayName("ALL est la premiere constante de SearchField")
+        void all_isFirst() {
+            assertEquals(SearchField.ALL, SearchField.values()[0]);
+            assertEquals("all", SearchField.ALL.getKey());
         }
 
         @Test

@@ -219,6 +219,7 @@ items:
   #---------------------------------------------------------------------------
   # ปุ่มค้นหา (SEARCH BUTTON)
   #---------------------------------------------------------------------------
+  # เปิดหน้าต่างค้นหา (dialog) เพื่อค้นหาไอเทมตามฟิลด์และโหมดการจับคู่
 
   search:
     type: ZAUCTIONHOUSE_SEARCH
@@ -230,9 +231,10 @@ items:
     active-value: "true"
     # ค่าที่แสดงใน %search_active% เมื่อไม่มีการค้นหาที่ใช้งานอยู่
     inactive-value: "false"
-    # เปิดใช้หน้าต่างค้นหาแทนการพิมพ์ในแชตและคลิกขวาเพื่อล้างคำค้นหา
+    # true = เปิดหน้าต่างค้นหา (dialog), false = พิมพ์ในแชต และคลิกขวาเพื่อล้างคำค้นหา
+    # บน Paper ที่ต่ำกว่า 1.21.6 หน้าต่างค้นหาจะกลับไปใช้การพิมพ์ในแชตโดยอัตโนมัติ
     dialog:
-      enabled: false
+      enabled: true
     item:
       material: COMPASS
       name: "#2CCED2<bold>ค้นหา"
@@ -240,19 +242,10 @@ items:
         - ""
         - "#92ffffค้นหาปัจจุบัน#8c8c8c: #2CCED2%search_query%"
         - ""
-        - "#92ffffตัวกรอง#8c8c8c:"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cค่า    #555555(มีคำนี้)"
-        - "#8c8c8c  name #76CDCD= #8c8c8cค่า    #555555(ตรงทั้งหมด)"
-        - "#8c8c8c  name #76CDCD~= #8c8c8cค่า   #555555(มีคำนี้, ไม่สนตัวพิมพ์)"
-        - "#8c8c8c  name #76CDCD== #8c8c8cค่า   #555555(ตรงทั้งหมด, ไม่สนตัวพิมพ์)"
+        - "#92ffffตัวเลือกในหน้าต่าง#8c8c8c: #76CDCDall#8c8c8c, #76CDCDname#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDseller"
+        - "#92ffffโหมดการจับคู่#8c8c8c: #76CDCDcontains#8c8c8c, #76CDCDexact"
         - ""
-        - "#92ffffฟิลด์#8c8c8c: #76CDCDname#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDseller"
-        - ""
-        - "#92ffffตัวอย่าง#8c8c8c:"
-        - "#8c8c8c  seller #76CDCD= #8c8c8cNotch"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cDiamond"
-        - ""
-        - "#8c8c8c• #2CCED2คลิก #92ffffเพื่อค้นหา"
+        - "#8c8c8c• #2CCED2คลิก #92ffffเพื่อเปิดหน้าต่างค้นหา"
 
   #---------------------------------------------------------------------------
   # ปุ่มรีเฟรช (REFRESH BUTTON)

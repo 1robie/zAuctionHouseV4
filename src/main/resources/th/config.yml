@@ -266,8 +266,9 @@ commands:
       - c
       - recuperer    # ฝรั่งเศส: "กู้คืน"
 
-  # คำสั่งค้นหา: /zauctionhouse search <query>
+  # คำสั่งค้นหา: /zauctionhouse search [query]
   # ค้นหาไอเทมใน auction house ด้วยข้อความ
+  # หากไม่ระบุคำค้นหา จะเปิดหน้าต่างค้นหา (dialog) แทน
   search:
     aliases:
       - search
@@ -275,8 +276,40 @@ commands:
     arguments:
       - name: query
         display-name: query
-        required: true
+        required: false
         auto-completion: []
+
+  # คำสั่งดูผู้เล่น: /zauctionhouse player <player> [page]
+  # เปิด auction โดยแสดงเฉพาะไอเทมที่ผู้เล่นคนนี้ขาย (ออนไลน์หรือไม่ก็ได้)
+  player:
+    # ตั้งเป็น false เพื่อลบคำสั่งนี้
+    enable: true
+    # permission ที่ต้องใช้ เว้นว่าง ("") หากไม่ต้องการ permission
+    permission: "zauctionhouse.use"
+    aliases:
+      - player
+      - seller
+    # ล้างหมวดหมู่ที่ผู้ดูเลือกไว้ เพื่อแสดงไอเทมทั้งหมดของผู้ขาย มีผลเมื่อ reload
+    reset-category: true
+    # เปิดเมนูแม้ผู้เล่นไม่มีของขาย ถ้าเป็น false จะส่งข้อความ player-listings-empty มีผลเมื่อ reload
+    open-when-empty: false
+    # argument player จำเป็นเสมอ ลบ argument page เพื่อปิดการใช้งาน
+    # ค่าพิเศษสำหรับ auto-completion:
+    #   %sellers%        - ผู้เล่นที่มีไอเทมวางขายอยู่
+    #   %online-players% - ผู้เล่นที่ออนไลน์
+    arguments:
+      - name: player
+        display-name: player
+        required: true
+        auto-completion:
+          - '%sellers%'
+      - name: page
+        display-name: page
+        required: false
+        auto-completion:
+          - '1'
+          - '2'
+          - '3'
 
   # คำสั่งเปิดหน้า: /zauctionhouse page <number>
   # เปิด auction ที่หน้าที่กำหนดโดยตรง

@@ -8,9 +8,21 @@ body:
   description:
     type: plain_message
     messages:
-    - <gray>Saisissez un nom ou un filtre, par exemple seller = Notch.
+    - <gray>Saisissez votre recherche, puis choisissez le champ et le mode de correspondance.
+    - <gray>La syntaxe avancée reste acceptée, par exemple seller = Notch.
     width: 350
 query-label: Recherche
+field-label: Champ
+mode-label: Correspondance
+fields:
+  all: Tout
+  name: Nom
+  lore: Description
+  material: Matériau
+  seller: Vendeur
+modes:
+  contains: Contient
+  exact: Exact
 search-label: <aqua>Rechercher
 clear-label: <yellow>Effacer
 cancel-label: <red>Annuler

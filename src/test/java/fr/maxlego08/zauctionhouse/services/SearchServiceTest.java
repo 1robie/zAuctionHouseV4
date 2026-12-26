@@ -381,4 +381,36 @@ class SearchServiceTest {
             assertTrue(search("material ~= sword", SortItem.DECREASING_PRICE, blocks).isEmpty());
         }
     }
+
+    @Nested
+    @DisplayName("champ all et petites capitales")
+    class AllFieldAndSmallCaps {
+
+        @Test
+        @DisplayName("all teste nom, vendeur, cle de traduction, materiau et lore avec l'operateur demande")
+        void search_allField() {
+            assertEquals(List.of(1), search("all ~= epic"));
+            assertEquals(List.of(1), search("all == notch"), "egalite : notch_fan ne matche pas");
+            assertEquals(List.of(4, 1), search("all ~= notch"));
+            assertEquals(List.of(4), search("all ~= rusty"));
+            assertEquals(List.of(3, 1), search("all ~= diamond"));
+            assertEquals(List.of(1), search("all ~ Epic"));
+            assertTrue(search("all ~ epic").isEmpty(), "~ reste sensible a la casse");
+        }
+
+        @Test
+        @DisplayName("une recherche en ASCII trouve un nom ou un lore en petites capitales")
+        void search_smallCaps() {
+            add(item(5, Material.GOLDEN_BOOTS, "Sᴀɴᴅᴀʟʏ Pᴏsʟᴀɴᴄᴀ", List.of("ꜱᴘᴇᴇᴅ"), "Carl", "30", 5_000L, misc));
+            cache.rebuild();
+
+            assertEquals(List.of(5), search("sandaly"));
+            assertEquals(List.of(5), search("SPEED"));
+            assertEquals(List.of(5), search("name ~= sandaly"));
+            assertEquals(List.of(5), search("name == sandaly poslanca"));
+            assertEquals(List.of(5), search("all ~= poslanca"));
+            assertTrue(search("name ~ sandaly").isEmpty(), "~ ne normalise pas");
+            assertTrue(search("name = Sandaly Poslanca").isEmpty(), "= ne normalise pas");
+        }
+    }
 }

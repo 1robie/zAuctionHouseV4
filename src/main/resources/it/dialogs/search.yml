@@ -8,9 +8,21 @@ body:
   description:
     type: plain_message
     messages:
-    - <gray>Inserisci un nome o un filtro, come seller = Notch.
+    - <gray>Inserisci un testo, poi scegli il campo e la modalità di corrispondenza.
+    - <gray>La sintassi avanzata, come seller = Notch, è ancora accettata.
     width: 350
 query-label: Ricerca
+field-label: Campo
+mode-label: Corrispondenza
+fields:
+  all: Tutto
+  name: Nome
+  lore: Descrizione
+  material: Materiale
+  seller: Venditore
+modes:
+  contains: Contiene
+  exact: Esatto
 search-label: <aqua>Cerca
 clear-label: <yellow>Cancella
 cancel-label: <red>Annulla

@@ -5,6 +5,8 @@ import fr.maxlego08.zauctionhouse.api.category.Category;
 import fr.maxlego08.zauctionhouse.api.filter.SearchField;
 import fr.maxlego08.zauctionhouse.api.filter.SearchFilterType;
 import fr.maxlego08.zauctionhouse.api.filter.SearchQuery;
+import fr.maxlego08.zauctionhouse.api.filter.SearchTextMatcher;
+import fr.maxlego08.zauctionhouse.api.filter.SearchTextNormalizer;
 import fr.maxlego08.zauctionhouse.api.item.Item;
 import fr.maxlego08.zauctionhouse.api.item.SortItem;
 import fr.maxlego08.zauctionhouse.api.item.StorageType;
@@ -49,14 +51,15 @@ public class SearchService {
         // (getItems alloue une ArrayList complete) puis reconstruisait une HashMap de n
         // entrees, a chaque frappe de recherche et pour chaque joueur (C-055).
         var manager = this.plugin.getAuctionManager();
-        String lowerValue = parsedQuery.value().toLowerCase();
+        // Normalisation (NFKC + petites capitales + minuscules) pour que "sandaly" trouve "Sᴀɴᴅᴀʟʏ"
+        String normalizedValue = SearchTextNormalizer.normalize(parsedQuery.value());
 
         for (int id : allIds) {
             Item item = manager.getItem(StorageType.LISTED, id);
             if (item == null) continue;
 
             if (parsedQuery.isDefault()) {
-                if (matchDefault(item, lowerValue)) {
+                if (matchDefault(item, normalizedValue)) {
                     results.add(id);
                 }
             } else {
@@ -70,25 +73,24 @@ public class SearchService {
     }
 
     /**
-     * Default match: substring case-insensitive on material name, display name, lore, and seller name.
+     * Default match: normalized substring on material name, display name, lore, and normalized equality on seller name.
      */
-    private boolean matchDefault(Item item, String lowerQuery) {
+    private boolean matchDefault(Item item, String normalizedQuery) {
         // Material name
-        if (item.getTranslationKey() != null && item.getTranslationKey().toLowerCase().contains(lowerQuery)) {
+        if (containsNormalized(item.getTranslationKey(), normalizedQuery)) {
             return true;
         }
 
         // Check material type name
         if (item instanceof AuctionItem auctionItem) {
             ItemStack itemStack = auctionItem.getItemStack();
-            if (itemStack != null && itemStack.getType().name().toLowerCase().contains(lowerQuery)) {
+            if (itemStack != null && containsNormalized(itemStack.getType().name(), normalizedQuery)) {
                 return true;
             }
         }
 
         // Display name
-        String displayName = getDisplayName(item);
-        if (displayName != null && displayName.toLowerCase().contains(lowerQuery)) {
+        if (containsNormalized(getDisplayName(item), normalizedQuery)) {
             return true;
         }
 
@@ -96,24 +98,28 @@ public class SearchService {
         List<String> lore = getLore(item);
         if (lore != null) {
             for (String line : lore) {
-                if (line.toLowerCase().contains(lowerQuery)) {
+                if (containsNormalized(line, normalizedQuery)) {
                     return true;
                 }
             }
         }
 
-        // Seller name (exact case-insensitive)
-        if (item.getSellerName() != null && item.getSellerName().equalsIgnoreCase(lowerQuery)) {
-            return true;
-        }
+        // Seller name (exact, normalized)
+        return item.getSellerName() != null && SearchTextNormalizer.normalize(item.getSellerName()).equals(normalizedQuery);
+    }
 
-        return false;
+    private boolean containsNormalized(String value, String normalizedQuery) {
+        return value != null && SearchTextNormalizer.normalize(value).contains(normalizedQuery);
     }
 
     /**
      * Targeted match with a specific field and filter type.
      */
     private boolean matchWithFilter(Item item, SearchField field, SearchFilterType type, String value) {
+        if (field == SearchField.ALL) {
+            return matchAllFields(item, type, value);
+        }
+
         String fieldValue = getFieldValue(item, field);
         if (fieldValue == null) {
             // For the LORE field, check all lines
@@ -131,13 +137,26 @@ public class SearchService {
         return matchValue(fieldValue, type, value);
     }
 
+    /**
+     * Match on every field (display name, seller, translation key, material name, each lore line) with the requested type.
+     */
+    private boolean matchAllFields(Item item, SearchFilterType type, String value) {
+        if (matchValue(getDisplayName(item), type, value)) return true;
+        if (matchValue(item.getSellerName(), type, value)) return true;
+        if (matchValue(item.getTranslationKey(), type, value)) return true;
+        if (matchValue(getFieldValue(item, SearchField.MATERIAL), type, value)) return true;
+
+        List<String> lore = getLore(item);
+        if (lore != null) {
+            for (String line : lore) {
+                if (matchValue(line, type, value)) return true;
+            }
+        }
+        return false;
+    }
+
     private boolean matchValue(String fieldValue, SearchFilterType type, String queryValue) {
-        return switch (type) {
-            case CONTAINS -> fieldValue.contains(queryValue);
-            case EQUALS -> fieldValue.equals(queryValue);
-            case CONTAINS_IGNORE_CASE -> fieldValue.toLowerCase().contains(queryValue.toLowerCase());
-            case EQUALS_IGNORE_CASE -> fieldValue.equalsIgnoreCase(queryValue);
-        };
+        return SearchTextMatcher.matches(fieldValue, type, queryValue);
     }
 
     private String getFieldValue(Item item, SearchField field) {
@@ -152,6 +171,7 @@ public class SearchService {
             }
             case SELLER -> item.getSellerName();
             case LORE -> null; // Handled separately (multi-line)
+            case ALL -> null; // Handled separately (matchAllFields)
         };
     }
 

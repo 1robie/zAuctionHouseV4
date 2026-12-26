@@ -296,8 +296,9 @@ commands:
       - c
       - recuperer    # French: "to recover"
 
-  # Search command: /zauctionhouse search <query>
+  # Search command: /zauctionhouse search [query]
   # Searches for items in the auction house by text.
+  # Without an argument, opens the search dialog (falls back to chat input on Paper < 1.21.6).
   search:
     aliases:
       - search
@@ -306,8 +307,41 @@ commands:
     arguments:
       - name: query
         display-name: query
-        required: true
+        required: false
         auto-completion: []
+
+  # Perintah player: /zauctionhouse player <player> [page]
+  # Buka lelang yang cuma nampilin barang jualan player ini (online atau nggak).
+  player:
+    # Ubah ke false buat menghapus perintah ini.
+    enable: true
+    # Permission buat pakai perintah ini. Kosongkan ("") kalau tanpa permission.
+    permission: "zauctionhouse.use"
+    aliases:
+      - player
+      - seller
+      - penjual
+    # Hapus kategori yang lagi dipilih, biar semua barang si penjual muncul. Berlaku saat reload.
+    reset-category: true
+    # Tetap buka menu walau player gak jualan apa-apa. Kalau false, pesan player-listings-empty dikirim. Berlaku saat reload.
+    open-when-empty: false
+    # Argumen player selalu wajib. Hapus argumen page buat menonaktifkannya.
+    # Nilai khusus buat auto-completion:
+    #   %sellers%        - Player yang lagi punya barang dijual
+    #   %online-players% - Player yang online
+    arguments:
+      - name: player
+        display-name: player
+        required: true
+        auto-completion:
+          - '%sellers%'
+      - name: page
+        display-name: page
+        required: false
+        auto-completion:
+          - '1'
+          - '2'
+          - '3'
 
   # Page command: /zauctionhouse page <number>
   # Opens the auction house at a specific page directly.

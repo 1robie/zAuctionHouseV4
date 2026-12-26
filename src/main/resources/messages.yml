@@ -618,8 +618,33 @@ search-no-results: "<#8a8a8a>No items found for <#ffffff>%query%<#8a8a8a>."
 #   %query% - The search query
 search-searching: "<#8a8a8a>Searching for <#ffffff>%query%<#8a8a8a>..."
 
+# Format used to display the active search in %search_query% (plain text, inserted into item lore).
+# Placeholders:
+#   %field% - The searched field (see search-field-*)
+#   %mode% - The match mode (see search-mode-*)
+#   %value% - The searched text
+search-display-format: "%field% %mode%: %value%"
+
+# Labels of the search fields, used in search-display-format.
+search-field-all: "Everything"
+search-field-name: "Name"
+search-field-lore: "Lore"
+search-field-material: "Material"
+search-field-seller: "Seller"
+
+# Labels of the match modes, used in search-display-format.
+search-mode-contains: "contains"
+search-mode-exact: "exact"
+
 # Command description for /ah search
 command-description-auction-search: "Search for items in the auction house"
+
+# Shown when /ah player <player> opens the listings of a player. Placeholder: %player%
+player-listings-open: "<#8a8a8a>Opening the listings of <#ffffff>%player%<#8a8a8a>..."
+# Shown when the player has nothing for sale. Placeholder: %player%
+player-listings-empty: "<error>%player% has nothing for sale."
+# Command description for /ah player
+command-description-auction-player: "View the items sold by a player"
 
 #=============================================================================
 # BROADCAST MESSAGES

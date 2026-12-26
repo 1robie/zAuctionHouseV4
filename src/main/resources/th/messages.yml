@@ -608,6 +608,27 @@ search-no-results: "<#8a8a8a>ไม่พบไอเทมสำหรับ <#
 search-searching: "<#8a8a8a>กำลังค้นหา <#ffffff>%query%<#8a8a8a>..."
 command-description-auction-search: "ค้นหาไอเทมใน auction house"
 
+# แสดงเมื่อ /ah player <player> เปิดรายการขายของผู้เล่น placeholder: %player%
+player-listings-open: "<#8a8a8a>กำลังเปิดรายการขายของ <#ffffff>%player%<#8a8a8a>..."
+# แสดงเมื่อผู้เล่นไม่มีของขาย placeholder: %player%
+player-listings-empty: "<error>%player% ไม่มีไอเทมวางขาย"
+# คำอธิบายคำสั่ง /ah player
+command-description-auction-player: "ดูไอเทมที่ผู้เล่นขาย"
+
+# รูปแบบการแสดงคำค้นหาปัจจุบันใน %search_query% (ข้อความธรรมดา ไม่มีสี)
+# placeholder ที่ใช้ได้:
+#   %field% - ฟิลด์ที่ค้นหา
+#   %mode% - โหมดการจับคู่
+#   %value% - คำค้นหา
+search-display-format: "%field% %mode%: %value%"
+search-field-all: "ทั้งหมด"
+search-field-name: "ชื่อ"
+search-field-lore: "คำอธิบาย"
+search-field-material: "วัสดุ"
+search-field-seller: "ผู้ขาย"
+search-mode-contains: "มีคำว่า"
+search-mode-exact: "ตรงทั้งหมด"
+
 broadcast-sell: "#e6fff3<white>%seller% <#e6fff3>เพิ่งลงขาย %items% <#e6fff3>ในราคา <#92bed8>%price%<#e6fff3>"
 broadcast-purchase: "#e6fff3<white>%buyer% <#e6fff3>เพิ่งซื้อ %items% <#e6fff3>ในราคา <#92bed8>%price%<#e6fff3>"
 

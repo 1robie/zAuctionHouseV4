@@ -168,8 +168,20 @@ public enum Message {
     SEARCH_CLEARED("<#8a8a8a>Search cleared."),
     SEARCH_NO_RESULTS("<#8a8a8a>No items found for <#ffffff>%query%<#8a8a8a>."),
     SEARCH_SEARCHING("<#8a8a8a>Searching for <#ffffff>%query%<#8a8a8a>..."),
+    SEARCH_DISPLAY_FORMAT("%field% %mode%: %value%"),
+    SEARCH_FIELD_ALL("Everything"),
+    SEARCH_FIELD_NAME("Name"),
+    SEARCH_FIELD_LORE("Lore"),
+    SEARCH_FIELD_MATERIAL("Material"),
+    SEARCH_FIELD_SELLER("Seller"),
+    SEARCH_MODE_CONTAINS("contains"),
+    SEARCH_MODE_EXACT("exact"),
 
     COMMAND_DESCRIPTION_AUCTION_SEARCH("Search for items in the auction house"),
+
+    PLAYER_LISTINGS_OPEN("<#8a8a8a>Opening the listings of <#ffffff>%player%<#8a8a8a>..."),
+    PLAYER_LISTINGS_EMPTY("<error>%player% has nothing for sale."),
+    COMMAND_DESCRIPTION_AUCTION_PLAYER("View the items sold by a player"),
 
     BROADCAST_SELL("#e6fff3<white>%seller% <#e6fff3>just listed %items% <#e6fff3>for <#92bed8>%price%<#e6fff3>."),
     BROADCAST_PURCHASE("#e6fff3<white>%buyer% <#e6fff3>just purchased %items% <#e6fff3>for <#92bed8>%price%<#e6fff3>."),

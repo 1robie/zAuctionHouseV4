@@ -606,7 +606,23 @@ search-start: "<#8a8a8a>Veuillez taper votre recherche dans le chat."
 search-cleared: "<#8a8a8a>Recherche effacée."
 search-no-results: "<#8a8a8a>Aucun objet trouvé pour <#ffffff>%query%<#8a8a8a>."
 search-searching: "<#8a8a8a>Recherche de <#ffffff>%query%<#8a8a8a>..."
+# Affichage de la recherche active dans la lore des boutons (%search_query%). Texte brut, sans couleurs.
+search-display-format: "%field% %mode% : %value%"
+search-field-all: "Tout"
+search-field-name: "Nom"
+search-field-lore: "Description"
+search-field-material: "Matériau"
+search-field-seller: "Vendeur"
+search-mode-contains: "contient"
+search-mode-exact: "exact"
 command-description-auction-search: "Rechercher des objets dans l'hôtel des ventes"
+
+# Affiché quand /ah player <joueur> ouvre les ventes d'un joueur. Placeholder : %player%
+player-listings-open: "<#8a8a8a>Ouverture des ventes de <#ffffff>%player%<#8a8a8a>..."
+# Affiché quand le joueur n'a rien en vente. Placeholder : %player%
+player-listings-empty: "<error>%player% n'a rien en vente."
+# Description de la commande /ah player
+command-description-auction-player: "Voir les objets vendus par un joueur"
 
 broadcast-sell: "#e6fff3<white>%seller% <#e6fff3>vient de mettre en vente %items% <#e6fff3>pour <#92bed8>%price%<#e6fff3>."
 broadcast-purchase: "#e6fff3<white>%buyer% <#e6fff3>vient d'acheter %items% <#e6fff3>pour <#92bed8>%price%<#e6fff3>."

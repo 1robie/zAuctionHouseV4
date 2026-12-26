@@ -297,8 +297,9 @@ commands:
       - c
       - riscuoti     # Italiano
 
-  # Comando cerca: /zauctionhouse search <ricerca>
+  # Comando cerca: /zauctionhouse search [ricerca]
   # Cerca oggetti nella casa d'aste per testo.
+  # Senza argomento, apre la finestra di dialogo di ricerca (input in chat su Paper < 1.21.6).
   search:
     aliases:
       - search
@@ -307,8 +308,42 @@ commands:
     arguments:
       - name: query
         display-name: ricerca
-        required: true
+        required: false
         auto-completion: []
+
+  # Comando player: /zauctionhouse player <giocatore> [pagina]
+  # Apre la casa d'aste solo con gli oggetti venduti da questo giocatore (online o no).
+  player:
+    # Impostare false per rimuovere il comando.
+    enable: true
+    # Permesso necessario per usare il comando. Lasciare vuoto ("") per nessun permesso.
+    permission: "zauctionhouse.use"
+    aliases:
+      - player
+      - seller
+      - giocatore
+      - venditore
+    # Rimuove la categoria selezionata dal giocatore, per mostrare tutti gli oggetti del venditore. Applicato al reload.
+    reset-category: true
+    # Apre l'inventario anche se il giocatore non vende nulla. Se false, viene inviato il messaggio player-listings-empty. Applicato al reload.
+    open-when-empty: false
+    # L'argomento player è sempre obbligatorio. Rimuovi l'argomento page per disattivarlo.
+    # Valori speciali per auto-completion:
+    #   %sellers%        - Giocatori che hanno oggetti in vendita
+    #   %online-players% - Giocatori online
+    arguments:
+      - name: player
+        display-name: giocatore
+        required: true
+        auto-completion:
+          - '%sellers%'
+      - name: page
+        display-name: pagina
+        required: false
+        auto-completion:
+          - '1'
+          - '2'
+          - '3'
 
   # Comando page: /zauctionhouse page <numero>
   # Apre la casa d'aste direttamente a una pagina specifica.

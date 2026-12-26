@@ -6,6 +6,10 @@ import fr.maxlego08.menu.api.utils.Placeholders;
 import fr.maxlego08.zauctionhouse.ZAuctionPlugin;
 import fr.maxlego08.zauctionhouse.api.AuctionPlugin;
 import fr.maxlego08.zauctionhouse.api.cache.PlayerCacheKey;
+import fr.maxlego08.zauctionhouse.api.filter.SearchField;
+import fr.maxlego08.zauctionhouse.api.filter.SearchFilterType;
+import fr.maxlego08.zauctionhouse.api.filter.SearchQueryFormatter;
+import fr.maxlego08.zauctionhouse.api.messages.Message;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.ItemStack;
@@ -43,10 +47,39 @@ public class SearchButton extends Button {
         String query = cache.get(PlayerCacheKey.SEARCH_QUERY);
         boolean hasActiveQuery = query != null && !query.isBlank();
 
-        placeholders.register("search_query", hasActiveQuery ? query : this.noneValue);
+        String formatted = hasActiveQuery ? formatQuery(this.plugin, query) : null;
+        placeholders.register("search_query", formatted != null ? formatted : this.noneValue);
+        placeholders.register("search_query_raw", hasActiveQuery ? query : this.noneValue);
         placeholders.register("search_active", hasActiveQuery ? this.activeValue : this.inactiveValue);
 
         return this.getItemStack().build(player, false, placeholders);
+    }
+
+    /**
+     * Formate la requete brute pour l'affichage (ex : "name == Sandaly" -> "Name exact: Sandaly").
+     *
+     * @return la requete formatee, ou null si aucune valeur n'est recherchee
+     */
+    public static String formatQuery(AuctionPlugin plugin, String query) {
+        return SearchQueryFormatter.format(query, plugin.getConfiguration().getSearchFilter(),
+                Message.SEARCH_DISPLAY_FORMAT.getMessageAsString(), SearchButton::fieldLabel, SearchButton::modeLabel);
+    }
+
+    private static String fieldLabel(SearchField field) {
+        return switch (field) {
+            case ALL -> Message.SEARCH_FIELD_ALL.getMessageAsString();
+            case NAME -> Message.SEARCH_FIELD_NAME.getMessageAsString();
+            case LORE -> Message.SEARCH_FIELD_LORE.getMessageAsString();
+            case MATERIAL -> Message.SEARCH_FIELD_MATERIAL.getMessageAsString();
+            case SELLER -> Message.SEARCH_FIELD_SELLER.getMessageAsString();
+        };
+    }
+
+    private static String modeLabel(SearchFilterType type) {
+        return switch (type) {
+            case EQUALS, EQUALS_IGNORE_CASE -> Message.SEARCH_MODE_EXACT.getMessageAsString();
+            case CONTAINS, CONTAINS_IGNORE_CASE -> Message.SEARCH_MODE_CONTAINS.getMessageAsString();
+        };
     }
 
     @Override

@@ -8,9 +8,20 @@ body:
   description:
     type: plain_message
     messages:
-    - <gray>Introduce un nombre o filtro, como seller = Notch.
+    - <gray>Introduce un texto y elige el campo y el modo de coincidencia. Tambien se acepta la sintaxis avanzada, como seller = Notch.
     width: 350
 query-label: Consulta
+field-label: Campo
+mode-label: Coincidencia
+fields:
+  all: Todo
+  name: Nombre
+  lore: Descripcion
+  material: Material
+  seller: Vendedor
+modes:
+  contains: Contiene
+  exact: Exacto
 search-label: <aqua>Buscar
 clear-label: <yellow>Limpiar
 cancel-label: <red>Cancelar

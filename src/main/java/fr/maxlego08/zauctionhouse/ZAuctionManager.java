@@ -18,6 +18,8 @@ import fr.maxlego08.zauctionhouse.api.event.events.remove.AuctionRemovePurchased
 import fr.maxlego08.zauctionhouse.api.event.events.stats.AuctionItemPurchasedEvent;
 import fr.maxlego08.zauctionhouse.api.event.events.stats.AuctionOpenEvent;
 import fr.maxlego08.zauctionhouse.api.inventories.Inventories;
+import fr.maxlego08.zauctionhouse.api.filter.SearchField;
+import fr.maxlego08.zauctionhouse.api.filter.SearchFilterType;
 import fr.maxlego08.zauctionhouse.api.item.Item;
 import fr.maxlego08.zauctionhouse.api.item.ItemStatus;
 import fr.maxlego08.zauctionhouse.api.item.StorageType;
@@ -1908,9 +1910,24 @@ public class ZAuctionManager extends ZUtils implements AuctionManager {
         cache.remove(PlayerCacheKey.ITEMS_SEARCH);
         cache.remove(PlayerCacheKey.ITEMS_LISTED);
 
-        message(player, Message.SEARCH_SEARCHING, "%query%", normalizedQuery);
+        String displayQuery = fr.maxlego08.zauctionhouse.buttons.SearchButton.formatQuery(this.plugin, normalizedQuery);
+        message(player, Message.SEARCH_SEARCHING, "%query%", displayQuery == null ? normalizedQuery : displayQuery);
 
         openAuctionInventory(player, 1);
+    }
+
+    @Override
+    public void openSellerListings(Player player, String sellerName, int page, boolean resetCategory) {
+        var cache = getCache(player);
+        if (resetCategory) cache.remove(PlayerCacheKey.CURRENT_CATEGORY);
+
+        // Operateur lu dans la configuration : search-filters est modifiable
+        String operator = this.plugin.getConfiguration().getSearchFilter().getOperator(SearchFilterType.EQUALS_IGNORE_CASE);
+        cache.set(PlayerCacheKey.SEARCH_QUERY, SearchField.SELLER.getKey() + " " + operator + " " + sellerName);
+        cache.remove(PlayerCacheKey.ITEMS_SEARCH);
+        cache.remove(PlayerCacheKey.ITEMS_LISTED);
+
+        openAuctionInventory(player, Math.max(1, page));
     }
 
     @Override

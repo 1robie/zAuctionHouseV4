@@ -296,8 +296,9 @@ commands:
       - c
       - recuperer    # French: "to recover"
 
-  # Search command: /zauctionhouse search <query>
+  # Search command: /zauctionhouse search [query]
   # Searches for items in the auction house by text.
+  # Without an argument, opens the search dialog (falls back to chat input on Paper < 1.21.6).
   search:
     aliases:
       - search
@@ -306,8 +307,40 @@ commands:
     arguments:
       - name: query
         display-name: query
-        required: true
+        required: false
         auto-completion: []
+
+  # Player command: /zauctionhouse player <player> [page]
+  # Opens the auction house with only the items sold by this player (online or not).
+  player:
+    # Set to false to remove the command.
+    enable: true
+    # Permission required to use the command. Leave empty ("") for no permission.
+    permission: "zauctionhouse.use"
+    aliases:
+      - player
+      - seller
+    # Remove the category selected by the viewer, so that every item of the seller is shown. Applied on reload.
+    reset-category: true
+    # Open the inventory even when the player has nothing for sale. If false, the player-listings-empty message is sent. Applied on reload.
+    open-when-empty: false
+    # The player argument is always required. Remove the page argument to disable it.
+    # Special values for auto-completion:
+    #   %sellers%        - Players who currently have items for sale
+    #   %online-players% - Online players
+    arguments:
+      - name: player
+        display-name: player
+        required: true
+        auto-completion:
+          - '%sellers%'
+      - name: page
+        display-name: page
+        required: false
+        auto-completion:
+          - '1'
+          - '2'
+          - '3'
 
   # Page command: /zauctionhouse page <number>
   # Opens the auction house at a specific page directly.

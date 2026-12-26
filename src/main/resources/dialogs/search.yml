@@ -8,9 +8,21 @@ body:
   description:
     type: plain_message
     messages:
-    - <gray>Enter an item name or a filter, such as seller = Notch.
+    - <gray>Enter a search, then choose the field to search in and the match mode.
+    - <gray>Advanced syntax such as seller = Notch is still accepted in the text field.
     width: 350
 query-label: Search query
+field-label: Field
+mode-label: Match
+fields:
+  all: Everything
+  name: Name
+  lore: Lore
+  material: Material
+  seller: Seller
+modes:
+  contains: Contains
+  exact: Exact
 search-label: <aqua>Search
 clear-label: <yellow>Clear
 cancel-label: <red>Cancel

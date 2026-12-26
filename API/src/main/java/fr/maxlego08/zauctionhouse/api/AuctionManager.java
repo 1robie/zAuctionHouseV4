@@ -487,6 +487,17 @@ public interface AuctionManager {
     void startSearch(Player player, String query);
 
     /**
+     * Opens the auction inventory showing only the listings of one seller. The filter is a regular
+     * search on the seller name (exact, ignoring case): it is replaced or cleared like any other search.
+     *
+     * @param player        the player viewing the listings
+     * @param sellerName    the name of the seller, online or not
+     * @param page          the page to open, starting at 1
+     * @param resetCategory true to remove the category selected by the viewer, so that every listing of the seller is shown
+     */
+    void openSellerListings(Player player, String sellerName, int page, boolean resetCategory);
+
+    /**
      * Clears an active search for the given player, removing search-related cache entries.
      *
      * @param player the player whose search should be cleared

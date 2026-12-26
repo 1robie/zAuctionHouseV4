@@ -297,8 +297,9 @@ commands:
       - c
       - reclamar   # Espanol
 
-  # Comando buscar: /zauctionhouse search <consulta>
+  # Comando buscar: /zauctionhouse search [consulta]
   # Busca objetos en la casa de subastas por texto.
+  # Sin argumento, abre el dialogo de busqueda (o la entrada por chat si el dialogo no esta disponible).
   search:
     aliases:
       - search
@@ -307,8 +308,42 @@ commands:
     arguments:
       - name: query
         display-name: consulta
-        required: true
+        required: false
         auto-completion: []
+
+  # Comando player: /zauctionhouse player <jugador> [pagina]
+  # Abre la casa de subastas solo con los objetos vendidos por este jugador (conectado o no).
+  player:
+    # Poner false para eliminar el comando.
+    enable: true
+    # Permiso necesario para usar el comando. Dejar vacio ("") para no exigir permiso.
+    permission: "zauctionhouse.use"
+    aliases:
+      - player
+      - seller
+      - jugador
+      - vendedor
+    # Quita la categoria seleccionada por el jugador, para mostrar todos los objetos del vendedor. Se aplica al recargar.
+    reset-category: true
+    # Abre el inventario aunque el jugador no venda nada. Si es false, se envia el mensaje player-listings-empty. Se aplica al recargar.
+    open-when-empty: false
+    # El argumento player siempre es obligatorio. Elimina el argumento page para desactivarlo.
+    # Valores especiales para auto-completion:
+    #   %sellers%        - Jugadores que tienen objetos en venta
+    #   %online-players% - Jugadores conectados
+    arguments:
+      - name: player
+        display-name: jugador
+        required: true
+        auto-completion:
+          - '%sellers%'
+      - name: page
+        display-name: pagina
+        required: false
+        auto-completion:
+          - '1'
+          - '2'
+          - '3'
 
   # Comando page: /zauctionhouse page <numero>
   # Abre la casa de subastas directamente en una pagina especifica.

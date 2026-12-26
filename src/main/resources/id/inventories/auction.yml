@@ -219,7 +219,7 @@ items:
   #---------------------------------------------------------------------------
   # TOMBOL PENCARIAN
   #---------------------------------------------------------------------------
-  # Buka masukan chat buat nyaring barang.
+  # Buka dialog pencarian buat nyaring barang.
 
   search:
     type: ZAUCTIONHOUSE_SEARCH
@@ -231,9 +231,10 @@ items:
     active-value: "true"
     # Nilai yang ditampilin di %search_active% pas pencarian mati.
     inactive-value: "false"
-    # Enable the dialog instead of chat input and right-click reset.
+    # Buka dialog pencarian. false = masukan chat + klik kanan buat reset pencarian.
+    # Dialog otomatis balik ke masukan chat di Paper < 1.21.6.
     dialog:
-      enabled: false
+      enabled: true
     item:
       material: COMPASS
       name: "#2CCED2<bold>CARI BARANG"
@@ -241,20 +242,10 @@ items:
         - ""
         - "#92ffffLagi nyari#8c8c8c: #2CCED2%search_query%"
         - ""
-        - "#92ffffCara Nyaring#8c8c8c:"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cnilai    #555555(ngandung kata)"
-        - "#8c8c8c  name #76CDCD= #8c8c8cnilai    #555555(sama persis)"
-        - "#8c8c8c  name #76CDCD~= #8c8c8cnilai   #555555(ngandung kata, bebas kapital)"
-        - "#8c8c8c  name #76CDCD== #8c8c8cnilai   #555555(sama persis, bebas kapital)"
+        - "#92ffffPilihan dialog#8c8c8c: #76CDCDsemua#8c8c8c, #76CDCDnama#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDpenjual"
+        - "#92ffffMode pencocokan#8c8c8c: #76CDCDmengandung#8c8c8c, #76CDCDpersis"
         - ""
-        - "#92ffffTarget#8c8c8c: #76CDCDname#8c8c8c, #76CDCDmaterial#8c8c8c, #76CDCDlore#8c8c8c, #76CDCDseller"
-        - ""
-        - "#92ffffContoh#8c8c8c:"
-        - "#8c8c8c  seller #76CDCD= #8c8c8cNotch"
-        - "#8c8c8c  name #76CDCD~ #8c8c8cDiamond"
-        - ""
-        - "#8c8c8c- #2CCED2Klik Kiri #92ffffbuat nyari"
-        - "#8c8c8c- #2CCED2Klik Kanan #92ffffbuat ulang pencarian"
+        - "#8c8c8c- #2CCED2Klik #92ffffbuat buka dialog pencarian"
 
   #---------------------------------------------------------------------------
   # TOMBOL REFRESH / INFO LELANG

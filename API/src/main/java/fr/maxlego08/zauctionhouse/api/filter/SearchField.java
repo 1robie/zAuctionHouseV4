@@ -5,6 +5,10 @@ package fr.maxlego08.zauctionhouse.api.filter;
  */
 public enum SearchField {
 
+    /**
+     * Matches every searchable field (display name, seller, material, translation key and lore lines).
+     */
+    ALL("all"),
     NAME("name"),
     MATERIAL("material"),
     LORE("lore"),

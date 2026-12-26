@@ -1,9 +1,14 @@
 package fr.maxlego08.zauctionhouse.search;
 
+import fr.maxlego08.zauctionhouse.api.configuration.records.SearchFilterConfiguration;
+import fr.maxlego08.zauctionhouse.api.filter.SearchFilterType;
 import fr.maxlego08.zauctionhouse.testutil.TestResources;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -11,10 +16,87 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Seule la migration de configuration ({@code prepareConfiguration}) est pure : le reste de la
- * classe exige le DialogManager de zMenu et l'API Dialog de Paper, indisponibles sans serveur.
+ * Seules la migration de configuration ({@code prepareConfiguration}), la construction de la requete
+ * ({@code buildQuery}) et l'etat initial ({@code initialState}) sont pures : le reste de la classe
+ * exige le DialogManager de zMenu et l'API Dialog de Paper, indisponibles sans serveur.
  */
 class SearchDialogTest {
+
+    private static SearchFilterConfiguration defaults() {
+        Map<SearchFilterType, String> operators = new EnumMap<>(SearchFilterType.class);
+        for (SearchFilterType type : SearchFilterType.values()) operators.put(type, type.getDefaultOperator());
+        return new SearchFilterConfiguration(operators);
+    }
+
+    @Test
+    @DisplayName("buildQuery : texte vide ou blanc -> requete vide (efface la recherche)")
+    void buildQuery_blank_isEmpty() {
+        assertEquals("", SearchDialog.buildQuery(null, "name", "exact", defaults()));
+        assertEquals("", SearchDialog.buildQuery("   ", "name", "exact", defaults()));
+    }
+
+    @Test
+    @DisplayName("buildQuery : champ + mode du dialogue -> operateur insensible a la casse configure")
+    void buildQuery_fromSelectors() {
+        assertEquals("all ~= sandaly", SearchDialog.buildQuery("  sandaly ", "all", "contains", defaults()));
+        assertEquals("name == Epic Sword", SearchDialog.buildQuery("Epic Sword", "name", "exact", defaults()));
+        assertEquals("seller == Notch", SearchDialog.buildQuery("Notch", "seller", "exact", defaults()));
+        assertEquals("lore ~= sharp", SearchDialog.buildQuery("sharp", "lore", "contains", defaults()));
+    }
+
+    @Test
+    @DisplayName("buildQuery : champ inconnu ou absent -> all, mode inconnu -> contains")
+    void buildQuery_unknownIds_fallBack() {
+        assertEquals("all ~= x", SearchDialog.buildQuery("x", "price", "contains", defaults()));
+        assertEquals("all ~= x", SearchDialog.buildQuery("x", null, null, defaults()));
+    }
+
+    @Test
+    @DisplayName("buildQuery : une syntaxe avancee saisie dans le texte est conservee telle quelle")
+    void buildQuery_advancedSyntax_kept() {
+        assertEquals("seller = Notch", SearchDialog.buildQuery("seller = Notch", "name", "contains", defaults()));
+    }
+
+    @Test
+    @DisplayName("buildQuery : utilise les operateurs configures")
+    void buildQuery_usesConfiguredOperators() {
+        Map<SearchFilterType, String> operators = new EnumMap<>(SearchFilterType.class);
+        operators.put(SearchFilterType.CONTAINS, "like");
+        operators.put(SearchFilterType.EQUALS, "is");
+        operators.put(SearchFilterType.CONTAINS_IGNORE_CASE, "ilike");
+        operators.put(SearchFilterType.EQUALS_IGNORE_CASE, "iis");
+        SearchFilterConfiguration configuration = new SearchFilterConfiguration(operators);
+
+        assertEquals("name iis Sword", SearchDialog.buildQuery("Sword", "name", "exact", configuration));
+        assertEquals("material ilike sword", SearchDialog.buildQuery("sword", "material", "contains", configuration));
+    }
+
+    @Test
+    @DisplayName("initialState : recherche simple -> all / contains, recherche ciblee -> champ et mode deduits")
+    void initialState_fromCurrentQuery() {
+        SearchDialog.InitialState empty = SearchDialog.initialState("", defaults());
+        assertEquals("", empty.value());
+        assertEquals("all", empty.fieldKey());
+        assertEquals("contains", empty.modeKey());
+
+        SearchDialog.InitialState plain = SearchDialog.initialState("diamond", defaults());
+        assertEquals("diamond", plain.value());
+        assertEquals("all", plain.fieldKey());
+        assertEquals("contains", plain.modeKey());
+
+        SearchDialog.InitialState seller = SearchDialog.initialState("seller = Notch", defaults());
+        assertEquals("Notch", seller.value());
+        assertEquals("seller", seller.fieldKey());
+        assertEquals("exact", seller.modeKey());
+
+        SearchDialog.InitialState name = SearchDialog.initialState("name == sandaly", defaults());
+        assertEquals("name", name.fieldKey());
+        assertEquals("exact", name.modeKey());
+
+        SearchDialog.InitialState lore = SearchDialog.initialState("lore ~ Sharp", defaults());
+        assertEquals("lore", lore.fieldKey());
+        assertEquals("contains", lore.modeKey());
+    }
 
     @Test
     @DisplayName("sans section multi-actions : les trois actions sont creees depuis les labels et la config est marquee modifiee")

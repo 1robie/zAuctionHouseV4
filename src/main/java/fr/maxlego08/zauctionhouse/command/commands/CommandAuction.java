@@ -19,6 +19,7 @@ public class CommandAuction extends VCommand {
         this.addSubCommand(new CommandAuctionClaim(plugin));
         this.addSubCommand(new CommandAuctionPage(plugin));
         this.addSubCommand(new CommandAuctionSearch(plugin));
+        if (CommandAuctionPlayer.isEnabled(plugin)) this.addSubCommand(new CommandAuctionPlayer(plugin));
         this.addSubCommand(new CommandAuctionOption(plugin));
         this.addSubCommand(new CommandAuctionAdmin(plugin));
 

@@ -8,9 +8,20 @@ body:
   description:
     type: plain_message
     messages:
-    - <gray>Masukkan nama item atau filter, seperti seller = Notch.
+    - <gray>Masukkan nama item, lalu pilih bidang dan mode pencocokan. Filter lanjutan seperti seller = Notch tetap bisa dipakai.
     width: 350
 query-label: Pencarian
+field-label: Bidang
+mode-label: Pencocokan
+fields:
+  all: Semua
+  name: Nama
+  lore: Lore
+  material: Material
+  seller: Penjual
+modes:
+  contains: Mengandung
+  exact: Persis
 search-label: <aqua>Cari
 clear-label: <yellow>Hapus
 cancel-label: <red>Batal
